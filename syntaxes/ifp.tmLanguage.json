@@ -1,0 +1,65 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "InstallForge Project",
+    "scopeName": "source.ifp",
+    "patterns": [
+        {
+            "include": "#sections"
+        },
+        {
+            "include": "#keys"
+        },
+        {
+            "include": "#variables"
+        },
+        {
+            "include": "#paths"
+        },
+        {
+            "include": "#rtf_block"
+        },
+        {
+            "include": "#registry"
+        }
+    ],
+    "repository": {
+        "sections": {
+            "match": "^\\[.*\\]$",
+            "name": "entity.name.section.ifp"
+        },
+        "keys": {
+            "match": "^[\\w\\s\\d/]+(?=\\s*=)",
+            "name": "keyword.other.definition.ifp"
+        },
+        "variables": {
+            "patterns": [
+                {
+                    "match": "<[a-zA-Z0-9_]+>",
+                    "name": "variable.language.ifp"
+                },
+                {
+                    "match": "%IF_[A-Z0-9_]+%",
+                    "name": "variable.parameter.ifp"
+                }
+            ]
+        },
+        "paths": {
+            "match": "[a-zA-Z]:\\\\.*",
+            "name": "string.regexp.ifp"
+        },
+        "rtf_block": {
+            "begin": "\\[Licence_Begin\\]",
+            "end": "\\[Licence_End\\]",
+            "patterns": [
+                {
+                    "match": "\\\\(?:[a-z]+[0-9]*|'..|.)",
+                    "name": "comment.block.rtf"
+                }
+            ]
+        },
+        "registry": {
+            "match": "HKEY_(CLASSES_ROOT|CURRENT_USER|LOCAL_MACHINE|USERS|CURRENT_CONFIG)",
+            "name": "storage.type.registry.ifp"
+        }
+    }
+}

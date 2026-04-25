@@ -1,0 +1,35 @@
+{
+    "name": "installforge-support",
+    "displayName": "InstallForge Support",
+    "description": "Syntax highlighting and language support for InstallForge (.ifp) files",
+    "version": "1.0.0",
+    "publisher": "local-user",
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "installforge",
+                "aliases": [
+                    "InstallForge",
+                    "ifp"
+                ],
+                "extensions": [
+                    ".ifp"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "installforge",
+                "scopeName": "source.ifp",
+                "path": "./syntaxes/ifp.tmLanguage.json"
+            }
+        ]
+    }
+}
